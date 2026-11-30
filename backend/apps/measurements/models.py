@@ -13,7 +13,7 @@ class Measurement(models.Model):
         MANUAL = "MANUAL", "Manual"
         AI = "AI", "AI Assisted"
 
-    vendor_customer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="recorded_measurements")
+    tailor_customer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="recorded_measurements")
 
     chest = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True)
     waist = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True)
@@ -37,4 +37,4 @@ class Measurement(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"Measurement for {self.vendor_customer.full_name}"
+        return f"Measurement for {self.tailor_customer.customer.full_name}"

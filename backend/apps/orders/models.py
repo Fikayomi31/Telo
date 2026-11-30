@@ -19,7 +19,7 @@ class Order(models.Model):
         CANCELLED = "CANCELLED", "Cancelled"
 
     order_number = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
-    vendor_customer = models.ForeignKey("customers.VendorCustomer", on_delete=models.PROTECT, related_name="orders")
+    vendor_customer = models.ForeignKey("customers.TailorCustomer", on_delete=models.PROTECT, related_name="orders")
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="created_orders")
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
 

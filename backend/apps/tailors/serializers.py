@@ -1,18 +1,18 @@
 from rest_framework import serializers
 
-from .models import VendorProfile
+from .models import TailorProfile
 
 
-class VendorProfileSerializer(serializers.ModelSerializer):
+class TailorProfileSerializer(serializers.ModelSerializer):
 
     class Meta:
-        model = VendorProfile
+        model = TailorProfile
         fields = [
             "id",
             "business_name",
             "description",
             "business_email",
-            "business_number",
+            "business_phone",
             "logo",
             "verification_status",
             "is_active",
@@ -24,11 +24,11 @@ class VendorProfileSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
         request = self.context.get("request")
 
-        # Prevent a Vendor from creating more than one vendor profile
+        # Prevent a Tailor from creating more than one tailor profile
 
         if (self.instance is None
             and request
-            and VendorProfile.objects.filter(owner=request.user).exists()
+            and TailorProfile.objects.filter(owner=request.user).exists()
         ):
             raise serializers.ValidationError("You already have a vendor profile.")
 

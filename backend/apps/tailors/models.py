@@ -4,19 +4,19 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 
 
 
-class VendorProfile(models.Model):
+class TailorProfile(models.Model):
 
     class VerificationStatus(models.TextChoices):
         PENDING = "PENDING", "pending"
         VERIFIED = "VERIFIED", "verified"
         REJECTED = "REJECTED", "Rejected"
 
-    owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="vendor_profile")
+    owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="tailor_profile")
     business_name = models.CharField(max_length=150)
     description = models.TextField(blank=True)
     business_email = models.EmailField(blank=True)
     business_phone = models.CharField(max_length=11)
-    logo = models.ImageField(upload_to="vendors/logos/", blank=True, null=True)
+    logo = models.ImageField(upload_to="tailors/logos/", blank=True, null=True)
 
     verification_status = models.CharField(max_length=20, choices=VerificationStatus.choices, default=VerificationStatus.PENDING)
     is_active = models.BooleanField(default=True)
@@ -28,9 +28,9 @@ class VendorProfile(models.Model):
         return self.business_name
 
 
-class VendorLocation(models.Model):
+class TailorLocation(models.Model):
 
-    vendor = models.ForeignKey(VendorProfile, on_delete=models.CASCADE, related_name="location")
+    tailor = models.ForeignKey(TailorProfile, on_delete=models.CASCADE, related_name="location")
     country = models.CharField(max_length=100, default="Nigeria")
     state = models.CharField(max_length=50)
     city = models.CharField(max_length=50)
@@ -47,10 +47,10 @@ class VendorLocation(models.Model):
         ordering = ["-is_primary", "city"]
 
     def __str__(self):
-        return f"{self.vendor.business_name} - {self.city}"
+        return f"{self.tailor.business_name} - {self.city}"
 
 
-class VendorService(models.Model):
+class TailorService(models.Model):
 
     class Category(models.TextChoices):
         TRADITIONAL = "TRADITIONAL", "Traditional Wear"
@@ -60,7 +60,7 @@ class VendorService(models.Model):
         STREETWEAR = "STREETWEAR", "Streetwear"
         OTHER = "OTHER" "Other"
 
-    vendor = models.ForeignKey(VendorProfile, on_delete=models.CASCADE, related_name="service")
+    tailor = models.ForeignKey(TailorProfile, on_delete=models.CASCADE, related_name="service")
     name = models.CharField(max_length=150)
     description = models.TextField(blank=True)
 
@@ -74,8 +74,8 @@ class VendorService(models.Model):
 
     class Meta:
         ordering = ["name"]
-        constraints = [models.UniqueConstraint(fields=["vendor", "name"], name="unique_vendor_service_name")]
+        constraints = [models.UniqueConstraint(fields=["tailor", "name"], name="unique_tailor_service_name")]
 
     def __str__(self):
-        return f"{self.name} - {self.vendor.business_name}"
+        return f"{self.name} - {self.tailor.business_name}"
     
