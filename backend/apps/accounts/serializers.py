@@ -6,7 +6,7 @@ from django.db import transaction
 from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from apps.vendors.models import TailorProfile
+from apps.tailors.models import TailorProfile
 
 
 User = get_user_model()
