@@ -46,11 +46,7 @@ class TailorRegistrationSerializer(serializers.ModelSerializer):
 
         # Automatically create the Tailor Profile
         TailorProfile.objects.create(
-            owner=user,
-            tailor_name=(
-                f"{user.first_name} {user.last_name}".strip()
-                or user.username
-            ),
+            owner=user,    
         )
 
         return user
