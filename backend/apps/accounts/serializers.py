@@ -104,3 +104,15 @@ class TailorProfileSerializer(serializers.ModelSerializer):
             "role",
         ]
         read_only_fields = fields
+
+class EmailVerificationSerializer(serializers.Serializer):
+    code = serializers.RegexField(
+        regex=r'^\d{6}$',
+        max_length=6,
+        min_length=6,
+        error_messages={
+            "invalid": "The verification code must be a 6-digit number.",
+            "max_length": "The verification code must be exactly 6 digits.",
+            "min_length": "The verification code must be exactly 6 digits.",
+        }
+    )

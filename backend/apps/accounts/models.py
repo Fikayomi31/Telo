@@ -19,7 +19,7 @@ class User(AbstractUser):
 
 class EmailVerificationToken(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="email_verification")
-    email = models.EmailField()
+    email = models.EmailField(blank=True, default="")
     token = models.CharField(max_length=100)
     created_at = models.DateTimeField(auto_now_add=True)
     attempts = models.PositiveSmallIntegerField(default=0)
