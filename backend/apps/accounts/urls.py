@@ -3,7 +3,7 @@ from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from .views import TailorLoginView, TailorRegistrationView, TailorProfileView
-from .views import SendEmailVerificationView, VerifyEmailView
+from .views import SendEmailVerificationView, VerifiedEmailView
 
 urlpatterns = [
 
@@ -12,6 +12,6 @@ urlpatterns = [
     path("token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
     path("me/", TailorProfileView.as_view(), name="tailor-profile"),
     path("email/verify/", SendEmailVerificationView.as_view(), name="send-email-verification"),
-    path("email/verify/confirm/", VerifyEmailView.as_view(), name="verify-email"),
+    path("email/verify/confirm/", VerifiedEmailView.as_view(), name="verify-email"),
 
 ]
